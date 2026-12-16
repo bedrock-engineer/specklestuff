@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import polars as pl
 from bimpolars.crs import as_linear_unit
-from bimpolars.frame import CRS_COLUMN
+from bimpolars.geometry import is_geometry
 from bimpolars.gltf import EXCLUDED_CLASSES
 from bimpolars.mesh import UNSTYLED_RGBA, mesh_arrays
 from bimpolars.speckle import OBJECT_SET, SPECKLE_UNITS
@@ -95,11 +95,11 @@ grey of faces without a style."""
 PROPERTIES_FIELD = "properties"
 """The DataObject's property bag, where the property sets named ``properties.<group>`` go."""
 
-_ROW_FIELDS = frozenset(
-    {"id", "name", "class", "properties", "mesh", "bbox", "native_geom", CRS_COLUMN}
-)
-"""The columns that become the DataObject's own parts rather than a field of the same name;
-``bim_crs`` gives the model's ``units`` and the root's name instead."""
+_ROW_FIELDS = frozenset({"id", "name", "class", "properties", "mesh", "bbox", "native_geom"})
+"""The columns that become the DataObject's own parts rather than a field of the same name.
+
+The model's CRS, in the dtypes of its geometry columns, gives the ``units`` and the root's
+name instead."""
 
 _RESERVED_FIELDS = frozenset(
     {
@@ -183,8 +183,8 @@ def bim_collection(
       ``object`` as the object's own fields, and an IFC property set such as
       ``Pset_WallCommon`` as a field of that name.
     - The row's other columns as fields of their own (``container``, a column the caller
-      added), except the geometry (``mesh``, ``bbox``, ``native_geom`` and the binary WKB
-      columns).
+      added), except the geometry (``mesh``, ``bbox``, ``native_geom``, the geopolars
+      geometry columns such as ``footprint`` and binary WKB columns).
     - ``displayValue``: one ``Mesh`` per style of the row's mesh (applicationId
       ``<id>/<style index>``), in the model's length unit when Speckle knows it, else in
       metres.
@@ -357,7 +357,7 @@ def _color_values(frame: pl.DataFrame, color: str | pl.Expr) -> pl.Series:
     values = frame.select(pl.col(color) if isinstance(color, str) else color).to_series()
     if len(values) != len(frame):
         raise ValueError(f"color gives {len(values)} values for {len(frame)} rows")
-    if values.dtype.is_nested() or values.dtype == pl.Binary:
+    if values.dtype.is_nested() or values.dtype == pl.Binary or is_geometry(values.dtype):
         raise TypeError(f"color must give scalar values, not {values.dtype}")
     return values
 
@@ -443,7 +443,9 @@ def _row_fields(frame: pl.DataFrame) -> list[dict[str, Any]]:
     columns = [
         column
         for column, dtype in frame.schema.items()
-        if column not in _ROW_FIELDS and dtype not in (pl.Binary, pl.Null)
+        if column not in _ROW_FIELDS
+        and dtype not in (pl.Binary, pl.Null)
+        and not is_geometry(dtype)
     ]
     if columns:
         for fields, values in zip(rows, frame.select(columns).iter_rows(named=True), strict=True):

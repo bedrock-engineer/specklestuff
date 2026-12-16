@@ -1,5 +1,6 @@
 """The BimDataFrame intake: rows to v3 objects, styles and a column to render materials."""
 
+import json
 import math
 from typing import Any
 
@@ -19,6 +20,13 @@ from bimpolars.speckle import read_speckle  # noqa: E402
 CONCRETE = Style("Concrete", (0.5, 0.5, 0.5, 1.0))
 GLASS = Style("Glass", (0.2, 0.6, 0.8, 0.4))
 UNSTYLED = Style(None, (0.7, 0.7, 0.7, 1.0))
+
+# A footprint as ISO WKB (Polygon Z), which BimDataFrame turns into a geopolars MultiPolygonXYZ
+SQUARE_WKB = bytes.fromhex(
+    "01eb03000001000000040000000000000000000000000000000000000000000000000000000000000000"
+    "00f03f00000000000000000000000000000000000000000000f03f000000000000f03f00000000000000"
+    "00000000000000000000000000000000000000000000000000"
+)
 
 # A unit cube's corners and its twelve triangles: two per side, the top two first
 CUBE_VERTICES = [(x, y, z) for z in (0, 1) for y in (0, 1) for x in (0, 1)]
@@ -77,7 +85,7 @@ def bim_model(unit: str | bimpolars.LinearUnit = "millimetre") -> Any:
             "native_geom": pl.Series([None] * 5, dtype=pl.Binary),
             "mesh": pl.concat([meshes["mesh"], pl.Series("mesh", [None], meshes["mesh"].dtype)]),
             "bbox": pl.concat([meshes["bbox"], pl.Series("bbox", [None], meshes["bbox"].dtype)]),
-            "footprint": pl.Series([b"\x01"] * 5, dtype=pl.Binary),
+            "footprint": pl.Series([SQUARE_WKB] * 5, dtype=pl.Binary),
             "fire_compartment": ["A", "A", "B", None, None],
         }
     )
@@ -150,12 +158,11 @@ def test_an_element_carries_its_row(bdf):
         assert field not in wall
 
 
-def test_the_crs_column_is_no_field_of_the_objects(bdf):
-    """``bim_crs`` gives the units and the root's name, not a field on every object."""
+def test_the_crs_names_the_root_and_is_no_field_of_the_objects(bdf):
+    """The CRS in the geometry dtypes gives the units and the root's name, and no field."""
     objects = bim.bim_objects(bdf)
     wall = data_objects(objects)["wall"]
-    assert "bim_crs" not in wall
-    assert "bim_crs" not in wall.get("properties", {})
+    assert "EngineeringCRS" not in json.dumps(wall)
     assert objects[0]["name"] == bdf.crs.name
 
 

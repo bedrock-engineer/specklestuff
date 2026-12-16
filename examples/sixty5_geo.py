@@ -135,7 +135,7 @@ def _(pl):
 
     def frame_bbox(bdf):
         """The drawn rows' bbox in metres, as the viewer reports its scene's."""
-        bbox = drawn(bdf).select(pl.col("bbox").struct.unnest())
+        bbox = drawn(bdf).select(pl.col("bbox").ext.storage().struct.unnest())
         corners = bbox.select(
             *(pl.col(c).min() for c in ("xmin", "ymin", "zmin")),
             *(pl.col(c).max() for c in ("xmax", "ymax", "zmax")),

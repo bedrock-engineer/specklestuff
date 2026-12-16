@@ -28,6 +28,7 @@ import pyproj
 import shapely
 from bimpolars import BimDataFrame, data, read_ifc, simple_features
 from bimpolars.geobim import georeferenced_bim_crs, set_crs, with_geog
+from bimpolars.geometry import geometries
 from bimpolars.gltf import EXCLUDED_CLASSES
 
 from specklewidgets import GeoSpeckleViewer, Marker
@@ -109,9 +110,11 @@ def viewer(site: BimDataFrame) -> GeoSpeckleViewer:
     )
 
 
-def _lonlat(wkb: bytes) -> shapely.Geometry:
-    """A ``geog`` footprint without its heights, rounded to DECIMALS."""
-    return shapely.transform(shapely.from_wkb(wkb), lambda xy: xy.round(DECIMALS))
+def _lonlat(geometry: shapely.Geometry) -> shapely.Geometry:
+    """A ``geog`` footprint without its heights, rounded to DECIMALS, one part as a Polygon."""
+    if isinstance(geometry, shapely.MultiPolygon) and len(geometry.geoms) == 1:
+        geometry = geometry.geoms[0]  # geog is a MultiPolygon column: one part is a Polygon
+    return shapely.transform(geometry, lambda xy: xy.round(DECIMALS))
 
 
 def footprints(site: BimDataFrame) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -149,15 +152,16 @@ def footprints(site: BimDataFrame) -> tuple[dict[str, Any], dict[str, Any]]:
     )
     features = []
     shapes = []
-    for row in rows.iter_rows(named=True):
-        shape = _lonlat(row.pop("geog"))
+    geogs = geometries(rows["geog"])
+    for row, geog in zip(rows.drop("geog").iter_rows(named=True), geogs, strict=True):
+        shape = _lonlat(geog)
         if shape.is_empty:
             continue
         shapes.append(shape)
         features.append(
             {"type": "Feature", "properties": row, "geometry": shapely.geometry.mapping(shape)}
         )
-    outline = _lonlat(shapely.to_wkb(shapely.union_all(shapes)))
+    outline = _lonlat(shapely.union_all(shapes))
     return (
         {"type": "FeatureCollection", "features": features},
         {

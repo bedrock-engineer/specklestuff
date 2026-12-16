@@ -39,6 +39,7 @@ try:
     import pyproj
     from bimpolars.crs import CRSLike, as_linear_unit
     from bimpolars.geobim import linearized_site_to_ecef
+    from bimpolars.geometry import geometries
 except ImportError as error:
     raise ImportError("specklewidgets.geo needs bimpolars: install it") from error
 
@@ -385,7 +386,8 @@ def _geocentric_to_geographic() -> pyproj.Transformer:
 
 def _plan_extent(bdf: BimDataFrame) -> tuple[float, float, float, float]:
     """``(xmin, ymin, xmax, ymax)`` of the rows' ``bbox``, in model units."""
-    bbox = bdf.frame.select(pl.col("bbox").struct.unnest()).drop_nulls()
+    # bbox is a geopolars BoxXYZ: its six fields are in its storage
+    bbox = bdf.frame.select(pl.col("bbox").ext.storage().struct.unnest()).drop_nulls()
     if bbox.is_empty():
         raise ValueError("the model has no geometry: no row has a bbox")
     extent = bbox.select(
@@ -401,8 +403,8 @@ def _union_of_footprints(bdf: BimDataFrame) -> BaseGeometry:
             "bag_panden_under needs a footprint: pass one, or add the footprint column with "
             "bimpolars.simple_features first"
         )
-    wkb = bdf.frame["footprint"].drop_nulls().to_numpy()
-    return shapely.union_all(shapely.force_2d(shapely.from_wkb(wkb)))
+    footprints = geometries(bdf.frame["footprint"].drop_nulls())
+    return shapely.union_all(shapely.force_2d(footprints))
 
 
 def _fetch_json(url: str) -> Any:

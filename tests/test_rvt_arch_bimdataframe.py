@@ -63,7 +63,7 @@ def test_every_drawn_row_is_one_element(frames, packed, name):
 
 @pytest.mark.parametrize("name", DRAWN_ROWS)
 def test_the_meshes_span_the_frames_bbox(frames, packed, name):
-    bbox = drawn(frames[name].frame).select(pl.col("bbox").struct.unnest())
+    bbox = drawn(frames[name].frame).select(pl.col("bbox").ext.storage().struct.unnest())
     corners = bbox.select(
         *(pl.col(c).min() for c in ("xmin", "ymin", "zmin")),
         *(pl.col(c).max() for c in ("xmax", "ymax", "zmax")),
