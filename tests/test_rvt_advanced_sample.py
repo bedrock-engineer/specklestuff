@@ -64,7 +64,9 @@ def test_definitions_are_apart_across_models(packed):
 
 def test_the_scene_bbox_is_the_union_of_the_bimdataframes(models):
     frames = [speckle.read_speckle(model).frame for model in models]
-    bbox = pl.concat([frame.select(pl.col("bbox").struct.unnest()) for frame in frames])
+    bbox = pl.concat(
+        [frame.select(pl.col("bbox").ext.storage().struct.unnest()) for frame in frames]
+    )
     corners = bbox.select(
         *(pl.col(c).min() for c in ("xmin", "ymin", "zmin")),
         *(pl.col(c).max() for c in ("xmax", "ymax", "zmax")),

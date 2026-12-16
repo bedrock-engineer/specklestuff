@@ -25,6 +25,7 @@ pyproj = pytest.importorskip("pyproj")
 pl = pytest.importorskip("polars")
 shapely = pytest.importorskip("shapely")
 pytest.importorskip("shapely.affinity")
+geometries = pytest.importorskip("bimpolars.geometry").geometries
 
 from specklewidgets import GeoSpeckleViewer  # noqa: E402
 
@@ -150,8 +151,8 @@ def test_the_viewers_world_is_proj_to_a_centimetre(site, world):
     features = slabs_and_footings(site)
     geog = geobim.with_geog(features).frame
     rows = geog.filter(pl.col("footprint").is_not_null())
-    model = shapely.get_coordinates(shapely.from_wkb(rows["footprint"].to_numpy()), include_z=True)
-    exact = shapely.get_coordinates(shapely.from_wkb(rows["geog"].to_numpy()), include_z=True)
+    model = shapely.get_coordinates(geometries(rows["footprint"]), include_z=True)
+    exact = shapely.get_coordinates(geometries(rows["geog"]), include_z=True)
     linear = world.to_lonlat(model / 1000)
     north = (linear[:, 1] - exact[:, 1]) * METRES_PER_DEGREE
     east = (linear[:, 0] - exact[:, 0]) * METRES_PER_DEGREE * math.cos(math.radians(51.45))
@@ -390,7 +391,7 @@ def test_bag_panden_under_finds_the_pand_under_the_model(site, world, fetched):
 def test_bag_panden_under_goes_by_the_footprints(site, world, fetched):
     features = slabs_and_footings(site)
     outline = shapely.union_all(
-        shapely.force_2d(shapely.from_wkb(features.frame["footprint"].drop_nulls().to_numpy()))
+        shapely.force_2d(geometries(features.frame["footprint"].drop_nulls()))
     )
     fetched.bag = lambda url: feature_collection(
         [pand("0772100000000001", shapely.convex_hull(outline), world)]
