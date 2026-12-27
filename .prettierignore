@@ -5,4 +5,5 @@ site/public/
 uv.lock
 pnpm-lock.yaml
 packages/*/dist/
+packages/geospeckle-viewer/src/vendor/speckle-viewer/
 pyproject.toml

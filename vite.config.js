@@ -66,5 +66,8 @@ export function widgetConfig(entry, { watch = false } = {}) {
 export default defineConfig({
   ...widgetConfig(process.env.ENTRY ?? ENTRIES[0]),
   // e2e/ holds node:test files that run against a browser, through pnpm run e2e
-  test: { include: ["packages/*/src/**/*.test.ts", "site/**/*.test.ts"] },
+  test: {
+    include: ["packages/*/src/**/*.test.ts", "site/**/*.test.ts"],
+    exclude: ["packages/geospeckle-viewer/src/vendor/**"],
+  },
 });

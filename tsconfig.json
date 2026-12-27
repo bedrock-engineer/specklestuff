@@ -10,5 +10,6 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["packages/*/src", "site"]
+  "include": ["packages/*/src", "site"],
+  "exclude": ["packages/geospeckle-viewer/src/vendor/speckle-viewer"]
 }

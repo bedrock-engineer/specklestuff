@@ -4,6 +4,7 @@
     "src/specklewidgets/static/**",
     "sandbox/**",
     "packages/*/dist/**",
+    "packages/geospeckle-viewer/src/vendor/speckle-viewer/**",
     "site/dist/**",
     "site/public/**"
   ],
