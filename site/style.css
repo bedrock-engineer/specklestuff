@@ -50,6 +50,15 @@ body {
   background: var(--panel);
 }
 
+/* In a frame the page around it is the header */
+.framed .bar {
+  display: none;
+}
+
+.framed body {
+  grid-template-rows: minmax(0, 1fr);
+}
+
 .intro {
   flex: 1 1 520px;
   min-width: 0;

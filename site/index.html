@@ -12,6 +12,11 @@
     <meta property="og:title" content="<!-- title -->" />
     <meta property="og:description" content="<!-- description -->" />
     <link rel="stylesheet" href="./style.css" />
+    <script>
+      // In a frame, such as on the home page of bimpolars' docs, the page around it has the title
+      // and the intro: before the first paint, so that the header doesn't flash
+      if (window.self !== window.top) document.documentElement.classList.add("framed");
+    </script>
   </head>
   <body>
     <header class="bar">

@@ -23,6 +23,9 @@ machine with a GPU (software renderers stripe the faces, and the cloud container
 and PDOK): `#viewer-pane` cropped out, scaled to 1 CSS pixel per pixel, greyscale, WebP quality 50
 (about 30 KB).
 
+In a frame the page leaves its header out (`.framed`, set by an inline script in `index.html`):
+the home page of bimpolars' docs shows the demo that way, under a title of its own.
+
 ## How it is built
 
 - `sixty5.py` writes its data into `site/public/data/` (gitignored): GeoSpeckleViewer's traits
