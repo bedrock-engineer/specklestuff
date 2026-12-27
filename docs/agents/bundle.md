@@ -2,8 +2,7 @@
 
 The JS is a pnpm workspace (`pnpm-workspace.yaml`): `packages/geospeckle-viewer`, the npm
 package `@bedrock-engineer/geospeckle-viewer` (joost, 2026-10-30: always the `@bedrock-engineer`
-scope, spelled "geospeckle", and only this one package on npm, as `@speckle/viewer` is the
-viewer), and `site/`, the demo page that uses it ([site.md](site.md)). The root package.json
+scope, spelled "geospeckle", and only this one package on npm), and `site/`, the demo page that uses it ([site.md](site.md)). The root package.json
 is private and holds the tools.
 
 `packages/geospeckle-viewer/src` holds one anywidget entry per widget (`speckle-viewer.ts`,
@@ -11,8 +10,8 @@ is private and holds the tools.
 both entries share (models, selection, markers, the report) and hands back the viewer for the
 geo entry to add the ground map and the 3D Tiles ([geo.md](geo.md)). Pure logic (selection,
 the element count, gunzip, the map's tiles, hiding features) is in `lib/` with colocated
-`*.test.ts` (vitest, run from the root); `types/` declares what @types/three 0.140 leaves out
-(the meshopt decoder). `index.ts` is the package's API for web pages: `mountGeoSpeckleViewer`
+`*.test.ts` (vitest, run from the root). `vendor/speckle-viewer` is our copy of Speckle's viewer
+(below). `index.ts` is the package's API for web pages: `mountGeoSpeckleViewer`
 runs the geo entry's `render` on a `StaticModel` (`static-model.ts`, an AnyModel without a
 kernel) with specklewidgets' defaults for the traits left out.
 
@@ -35,21 +34,48 @@ kernel) with specklewidgets' defaults for the traits left out.
   `dist/`. Publishing, to npm and PyPI from one release tag, is issue #15; release-it already
   bumps the package's version with pyproject's.
 
+## Speckle's viewer
+
+`src/vendor/speckle-viewer` is the source of `@speckle/viewer` 2.31.14, changed to run on three.js
+r167 (joost, 2026-12-27), because current 3D Tiles tools need r166 or newer and Speckle's npm
+package stays on r140. Its README says where it comes from and how to change it: small changes,
+Speckle's own formatting, and a line on top of every file we change. oxlint and oxfmt skip it;
+tsc and vitest (Speckle's own draw ranges test) do not. For it, tsconfig.json turns off standard
+class fields (`useDefineForClassFields`), which would reset fields its base constructors set.
+
+What three.js changed without an error, only a wrong picture, so look at these first on the
+next bump:
+
+- `Material.onBeforeRender` is gone (r166). The viewer sets its materials' uniforms there, and
+  without them nothing is drawn: `SpeckleWebGLRenderer` calls it itself, around
+  `renderBufferDirect`.
+- `scene.environment` ignores `material.envMapIntensity` (r163), the viewer's indirect light:
+  the same place copies it to `scene.environmentIntensity`.
+- Color management is on by default (r152) and would darken every color:
+  `SpeckleWebGLRenderer.ts` turns it off.
+- `capabilities.floatVertexTextures` is gone, so the batcher always keeps the objects'
+  transforms in a texture.
+- Depth is packed into RGBA in another byte order than on r140: only read it with three's own
+  `<packing>` chunk.
+- `BufferAttribute`'s getters denormalize quantized positions, so nothing of ours should.
+
+Compare a bump with the old bundle in screenshots of the same model (a section box, the view
+modes, measurements, lines, points and text too), in headless Chromium: two runs of one
+version differ in 0.02 % of the pixels, r140 and r167 in 0.1 %. In the exploded view, which no
+widget offers, some shadows and edges are darker than on r140.
+
 ## Dependencies
 
-- `@speckle/viewer`, `@speckle/objectloader2`, `three` and `3d-tiles-renderer` are the
-  package's `dependencies`, at exact versions. The widget bundles carry them; the npm package
+- `@speckle/objectloader2`, `three`, `3d-tiles-renderer` and what Speckle's viewer needs are
+  the package's `dependencies`, the ones that touch three.js at exact versions. The widget bundles carry them; the npm package
   imports them. The widgets load nothing from a CDN.
-- pnpm resolves three to one copy, 0.140.2, which the viewer's three-mesh-bvh and troika
+- pnpm resolves three to one copy, 0.167.1, which the viewer's three-mesh-bvh and troika
   dependencies and 3d-tiles-renderer (three is its peer) take as well, so the viewer, the
   tiles and our markers share one three.js. (esm.sh resolved those peer ranges to 0.172.0 and
   0.186.1, and its builds failed for hours on 2026-10-30, which is why the widgets no longer
   load from it.)
-- Bump the viewer, objectloader2 and three together, and check that `pnpm why -r three` shows
-  one version. `pnpm install` warns about unmet peers: those are 3d-tiles-renderer's unused
-  dependencies, which want three >= 0.144.
-- 3d-tiles-renderer 0.3.46 is the last for three.js 0.140; its npm dependencies (react,
-  postprocessing, @takram) are for its r3f and plugin entries, which we do not import, and
-  stay out of the bundle.
+- After bumping three, check that `pnpm why -r three` shows one version. 3d-tiles-renderer's
+  other npm dependencies (react and the like) are for entries we do not import, and stay out
+  of the bundle.
 - pnpm runs no install scripts unless `pnpm-workspace.yaml` lists them; esbuild and
   msgpackr-extract (for bull, a server-side peer of @speckle/shared) are skipped on purpose.

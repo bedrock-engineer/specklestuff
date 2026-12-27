@@ -1,8 +1,8 @@
 """Speckle's web viewer in a notebook, fed with Speckle models or BimDataFrames.
 
-The widget runs Speckle's own viewer (``@speckle/viewer``, the npm package behind the Speckle
-web app, bundled with three.js into the widget) without a Speckle server. The v3 objects of one or
-more models go to the browser as gzipped JSON (``models_gz``), and a
+The widget runs Speckle's own viewer (the source of ``@speckle/viewer``, the npm package behind
+the Speckle web app, on a newer three.js and bundled into the widget) without a Speckle server.
+The v3 objects of one or more models go to the browser as gzipped JSON (``models_gz``), and a
 ``SpeckleLoader`` subclass hands each model to ``ObjectLoader2Factory.createFromObjects``,
 the in-memory object loader. A ``bimpolars.BimDataFrame`` becomes v3 objects first,
 through ``specklewidgets.bim.bim_objects``.

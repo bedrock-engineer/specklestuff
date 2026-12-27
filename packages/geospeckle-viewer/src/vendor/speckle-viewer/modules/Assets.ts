@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Texture,
   WebGLRenderer,
@@ -70,8 +71,8 @@ export class Assets {
             resolve(Assets.hdriToPMREM(renderer, texture))
           },
           undefined,
-          (error: ErrorEvent) => {
-            reject(new Error(`Loading asset ${asset.id} failed ${error.message}`))
+          (error) => {
+            reject(new Error(`Loading asset ${asset.id} failed ${(error as ErrorEvent).message}`))
           }
         )
       } else {
@@ -109,8 +110,8 @@ export class Assets {
               resolve(this._cache[asset.id] as Texture)
             },
             undefined,
-            (error: ErrorEvent) => {
-              reject(new Error(`Loading asset ${asset.id} failed ${error.message}`))
+            (error) => {
+              reject(new Error(`Loading asset ${asset.id} failed ${(error as ErrorEvent).message}`))
             }
           )
         } else {
@@ -139,8 +140,8 @@ export class Assets {
           resolve(font)
         },
         undefined,
-        (error: ErrorEvent) => {
-          reject(new Error(`Loading asset ${srcUrl} failed ${error.message}`))
+        (error) => {
+          reject(new Error(`Loading asset ${srcUrl} failed ${(error as ErrorEvent).message}`))
         }
       )
     })

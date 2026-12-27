@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   DoubleSide,
   Material,
@@ -9,7 +10,6 @@ import {
   RGBADepthPacking,
   Scene,
   Texture,
-  WebGLMultipleRenderTargets,
   WebGLRenderer,
   WebGLRenderTarget
 } from 'three'
@@ -26,7 +26,7 @@ export const DefaultDepthNormalPassOptions: Required<DepthNormalPassOptions> = {
 
 export class DepthNormalPass extends BaseGPass {
   protected mrtMaterial: SpeckleDepthNormalMaterial
-  protected mrt: WebGLMultipleRenderTargets
+  protected mrt: WebGLRenderTarget
 
   public _options: Required<DepthNormalPassOptions> = Object.assign(
     {},
@@ -42,18 +42,18 @@ export class DepthNormalPass extends BaseGPass {
   }
 
   get depthTexture(): Texture {
-    return this.mrt.texture[0]
+    return this.mrt.textures[0]
   }
 
   get normalTexture(): Texture {
-    return this.mrt.texture[1]
+    return this.mrt.textures[1]
   }
 
   get outputTarget(): WebGLRenderTarget | null {
-    return this.mrt as unknown as WebGLRenderTarget
+    return this.mrt
   }
 
-  set outputTarget(target: WebGLMultipleRenderTargets) {
+  set outputTarget(target: WebGLRenderTarget) {
     this.mrt = target
   }
 

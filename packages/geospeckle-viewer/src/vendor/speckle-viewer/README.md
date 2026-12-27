@@ -11,5 +11,7 @@ at tag 2.31.14 (commit `51d43b91c4681a75bff8b285da7f443a4599da67`): `packages/vi
 
 The commit that added this folder is an unchanged copy (line endings aside), so
 `git log -p packages/geospeckle-viewer/src/vendor/speckle-viewer` shows everything we changed since.
+Every file we changed says so in its first line, as the license asks: add that line to a file
+when you change it.
 Keep changes small and in Speckle's own formatting (prettier, not oxfmt; both oxfmt and oxlint
 skip this folder), so that a later fix of theirs still applies.

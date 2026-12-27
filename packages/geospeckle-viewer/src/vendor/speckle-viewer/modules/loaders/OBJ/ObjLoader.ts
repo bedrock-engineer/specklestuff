@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import { Group } from 'three'
 import { Loader, LoaderEvent } from '../Loader.js'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
@@ -49,8 +50,8 @@ export class ObjLoader extends Loader {
                 id: this._resource
               })
             },
-            (event: ErrorEvent) => {
-              Logger.error(`Loading obj ${this._resource} failed with ${event.error}`)
+            (event) => {
+              Logger.error(`Loading obj ${this._resource} failed with ${(event as ErrorEvent).error}`)
               loadReject(new Error())
             }
           )

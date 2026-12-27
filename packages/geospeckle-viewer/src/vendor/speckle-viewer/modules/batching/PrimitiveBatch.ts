@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import { Material, Object3D, BufferGeometry, BufferAttribute, Box3 } from 'three'
 import { NodeRenderView } from '../../index.js'
 import {
@@ -398,11 +399,10 @@ export abstract class PrimitiveBatch implements Batch {
   ): { minIndex: number; maxIndex: number }
 
   protected updateGradientIndexBuffer(rangeMin?: number, rangeMax?: number): void {
-    this.gradientIndexBuffer.updateRange = {
-      offset: rangeMin !== undefined ? rangeMin : 0,
-      count:
-        rangeMin !== undefined && rangeMax !== undefined ? rangeMax - rangeMin + 1 : -1
-    }
+    /** Without a range the whole buffer is updated */
+    this.gradientIndexBuffer.clearUpdateRanges()
+    if (rangeMin !== undefined && rangeMax !== undefined)
+      this.gradientIndexBuffer.addUpdateRange(rangeMin, rangeMax - rangeMin + 1)
     this.gradientIndexBuffer.needsUpdate = true
     this.primitive.geometry.attributes['gradientIndex'].needsUpdate = true
   }

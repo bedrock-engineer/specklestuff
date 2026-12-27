@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 export const speckleStandardFrag = /* glsl */ `
 #define STANDARD
 
@@ -111,7 +112,6 @@ varying vec3 vViewPosition;
 #include <dithering_pars_fragment>
 #include <color_pars_fragment>
 #include <uv_pars_fragment>
-#include <uv2_pars_fragment>
 #include <map_pars_fragment>
 #include <alphamap_pars_fragment>
 #include <alphatest_pars_fragment>
@@ -186,7 +186,7 @@ void main() {
 
     #ifdef USE_CLEARCOAT
 
-        float dotNVcc = saturate( dot( geometry.clearcoatNormal, geometry.viewDir ) );
+        float dotNVcc = saturate( dot( geometryClearcoatNormal, geometryViewDir ) );
 
         vec3 Fcc = F_Schlick( material.clearcoatF0, material.clearcoatF90, dotNVcc );
 
@@ -194,7 +194,7 @@ void main() {
 
     #endif
 
-    // #include <output_fragment> COMMENTED CHUNK
+    // #include <opaque_fragment> COMMENTED CHUNK
     #ifdef OPAQUE
         diffuseColor.a = 1.0;
     #endif
@@ -214,7 +214,7 @@ void main() {
 			gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );
 		#endif
 	#endif
-    #include <encodings_fragment>
+    #include <colorspace_fragment>
     #include <fog_fragment>
     #include <premultiplied_alpha_fragment>
     #include <dithering_fragment>

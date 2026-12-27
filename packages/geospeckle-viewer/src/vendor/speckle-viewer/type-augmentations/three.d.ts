@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import { Vector3 } from 'three'
 import { MeshBVH } from 'three-mesh-bvh'
 import { OBB } from 'three/examples/jsm/math/OBB.js'
@@ -21,11 +22,6 @@ declare module 'three' {
   }
   interface BufferGeometry {
     boundsTree: MeshBVH
-  }
-
-  interface WebGLMultipleRenderTargets {
-    width: number
-    height: number
   }
 
   interface Box3 {

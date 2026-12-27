@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import { DoubleSide, NearestFilter, NoBlending, RGBADepthPacking, Texture } from 'three'
 import { Pipeline } from '../Pipelines/Pipeline.js'
 import {
@@ -24,7 +25,7 @@ export class DepthNormalIdPass extends DepthNormalPass {
   }
 
   get idTexture(): Texture {
-    return this.mrt.texture[2]
+    return this.mrt.textures[2]
   }
 
   public set options(value: DepthNormalIdPassOptions) {

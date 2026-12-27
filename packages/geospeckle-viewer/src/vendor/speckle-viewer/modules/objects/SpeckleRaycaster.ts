@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Box3,
   type Intersection,
@@ -91,7 +92,7 @@ export class SpeckleRaycaster extends Raycaster {
     this.layers.enable(ObjectLayers.STREAM_CONTENT_POINT_CLOUD)
     // OFF by default
     this.layers.enable(ObjectLayers.STREAM_CONTENT_POINT)
-    this.params = { Line2: { threshold: 0 } }
+    this.params = { Line2: { threshold: 0 } } as ExtendedRaycasterParameters
   }
 
   public intersectObjects(objects: Array<Object3D>, recursive = true, intersects = []) {

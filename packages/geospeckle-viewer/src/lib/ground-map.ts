@@ -1,4 +1,4 @@
-import { Extension, ObjectLayers } from "@speckle/viewer";
+import { Extension, ObjectLayers } from "../vendor/speckle-viewer";
 import * as THREE from "three";
 import { mapCorners, OSM_TILES, tilesFor, tileUrl } from "./map-tiles";
 import type { GroundMap } from "./types";
@@ -48,7 +48,7 @@ export function groundMapMesh(groundMap: GroundMap, image: HTMLCanvasElement): T
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
   geometry.setIndex([0, 1, 2, 0, 2, 3]);
   const texture = new THREE.CanvasTexture(image);
-  texture.encoding = THREE.sRGBEncoding;
+  texture.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.MeshBasicMaterial({
     map: texture,
     side: THREE.DoubleSide,

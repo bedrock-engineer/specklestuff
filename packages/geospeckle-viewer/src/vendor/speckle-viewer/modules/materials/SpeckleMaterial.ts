@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 /* eslint-disable @typescript-eslint/no-unsafe-declaration-merging */
 import {
   AlwaysStencilFunc,
@@ -10,7 +11,7 @@ import {
   PointsMaterial,
   ReplaceStencilOp,
   UniformsUtils,
-  type Shader,
+  type WebGLProgramParametersWithUniforms,
   MeshMatcapMaterial
 } from 'three'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
@@ -28,12 +29,12 @@ class SpeckleUserData {
 export type Uniforms = Record<string, any>
 
 export class SpeckleMaterial {
-  protected _internalUniforms: Shader
+  protected _internalUniforms: WebGLProgramParametersWithUniforms
   protected _stencilOutline: StencilOutlineType = StencilOutlineType.NONE
   public needsCopy: boolean = false
 
   protected get speckleUserData(): SpeckleUserData {
-    return (this as unknown as Material).userData
+    return (this as unknown as Material).userData as SpeckleUserData
   }
 
   protected set speckleUserData(value: SpeckleUserData) {
@@ -107,7 +108,7 @@ export class SpeckleMaterial {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ;(this as any)['uniforms'] = UniformsUtils.merge([
       this.baseUniforms,
-      this.speckleUserData
+      this.speckleUserData as Uniforms
     ])
   }
 
@@ -146,7 +147,7 @@ export class SpeckleMaterial {
       this.needsCopy = (source as unknown as SpeckleMaterial).needsCopy
   }
 
-  protected onCompile(shader: Shader) {
+  protected onCompile(shader: WebGLProgramParametersWithUniforms) {
     this._internalUniforms = shader
     this.bindUniforms()
     shader.vertexShader = this.vertexProgram

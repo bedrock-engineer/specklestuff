@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   BackSide,
   Box3,
@@ -71,7 +72,7 @@ export default class SpeckleMesh extends Mesh {
   private _batchObjects: BatchObject[]
   private _batchIndex: number
   private _needsRTE: boolean
-  private transformsBuffer: Float32Array | undefined = undefined
+  private transformsBuffer: Float32Array<ArrayBuffer> | undefined = undefined
   private transformStorage: TransformStorage
 
   public transformsTextureUniform: DataTexture
@@ -660,9 +661,9 @@ function checkBufferGeometryIntersection(
   }
 
   if ((object as SkinnedMesh).isSkinnedMesh) {
-    ;(object as SkinnedMesh).boneTransform(a, _vA)
-    ;(object as SkinnedMesh).boneTransform(b, _vB)
-    ;(object as SkinnedMesh).boneTransform(c, _vC)
+    ;(object as SkinnedMesh).applyBoneTransform(a, _vA)
+    ;(object as SkinnedMesh).applyBoneTransform(b, _vB)
+    ;(object as SkinnedMesh).applyBoneTransform(c, _vC)
   }
 
   const intersection = checkIntersection(
@@ -682,7 +683,7 @@ function checkBufferGeometryIntersection(
       _uvB.fromBufferAttribute(uv, b)
       _uvC.fromBufferAttribute(uv, c)
 
-      intersection.uv = Triangle.getUV(
+      intersection.uv = Triangle.getInterpolation(
         _intersectionPoint,
         _vA,
         _vB,
@@ -691,7 +692,7 @@ function checkBufferGeometryIntersection(
         _uvB,
         _uvC,
         new Vector2()
-      )
+      ) ?? undefined
     }
 
     if (uv2) {
@@ -699,7 +700,7 @@ function checkBufferGeometryIntersection(
       _uvB.fromBufferAttribute(uv2, b)
       _uvC.fromBufferAttribute(uv2, c)
 
-      intersection.uv2 = Triangle.getUV(
+      intersection.uv2 = Triangle.getInterpolation(
         _intersectionPoint,
         _vA,
         _vB,
@@ -708,7 +709,7 @@ function checkBufferGeometryIntersection(
         _uvB,
         _uvC,
         new Vector2()
-      )
+      ) ?? undefined
     }
 
     const face = {

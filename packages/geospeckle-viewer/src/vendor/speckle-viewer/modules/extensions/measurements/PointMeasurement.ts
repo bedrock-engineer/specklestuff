@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Box3,
   Camera,
@@ -51,6 +52,7 @@ export class PointMeasurement extends Measurement {
 
   public constructor() {
     super()
+    // @ts-expect-error three.js types it as read-only
     this.type = 'PointMeasurement'
     this.gizmo = new MeasurementPointGizmo()
     this.add(this.gizmo)

@@ -1,6 +1,6 @@
 # specklewidgets
 
-anywidgets around Speckle's web viewer (`@speckle/viewer`), fed with Speckle v3 objects from
+anywidgets around Speckle's web viewer (our copy of `@speckle/viewer`), fed with Speckle v3 objects from
 Python instead of a Speckle server. Laid out like `bedrock-engineer/cpt-anywidget`. The words
 model, element, definition, member and placement are defined in [CONTEXT.md](CONTEXT.md).
 
@@ -58,7 +58,7 @@ a few minutes; the e2e workflow runs only when started by hand.
 Read the doc of an area before you change its code or write its tests:
 
 - [The JS](docs/agents/bundle.md): the pnpm workspace, the npm package, the widget bundles,
-  the dependencies, bumping the viewer and three.js.
+  our copy of Speckle's viewer, the dependencies, bumping three.js.
 - [SpeckleViewer](docs/agents/viewer.md): `@speckle/viewer`'s quirks, `models_gz`,
   `object_count` and `scene_bbox`.
 - [The BimDataFrame intake](docs/agents/bim.md): `specklewidgets.bim`, and what a round trip

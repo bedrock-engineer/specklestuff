@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import SpeckleRenderer from '../../SpeckleRenderer.js'
 import { ClearFlags, ObjectVisibility } from '../Passes/GPass.js'
 import { ObjectLayers } from '../../../IViewer.js'
@@ -11,10 +12,10 @@ import {
   DoubleSide,
   OrthographicCamera,
   PerspectiveCamera,
-  RenderItem,
   Scene,
   WebGLRenderer
 } from 'three'
+import type { RenderItem } from 'three/src/renderers/webgl/WebGLRenderLists.js'
 import { EdgesPipeline } from './EdgesPipeline.js'
 import { DefaultPipelineOptions, PipelineOptions } from './Pipeline.js'
 

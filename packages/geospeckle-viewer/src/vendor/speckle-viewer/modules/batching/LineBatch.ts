@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Box3,
   Color,
@@ -128,7 +129,7 @@ export default class LineBatch implements Batch {
     }
 
     this.mesh.visible = true
-    const data = this.colorBuffer.array as number[]
+    const data = this.colorBuffer.array as Float32Array
     for (let k = 0; k < data.length; k += 4) {
       data[k + 3] = 0
     }
@@ -142,7 +143,7 @@ export default class LineBatch implements Batch {
       }
     }
 
-    this.colorBuffer.updateRange = { offset: 0, count: data.length }
+    this.colorBuffer.clearUpdateRanges()
     this.colorBuffer.needsUpdate = true
     this.geometry.attributes['instanceColorStart'].needsUpdate = true
     this.geometry.attributes['instanceColorEnd'].needsUpdate = true
@@ -176,7 +177,7 @@ export default class LineBatch implements Batch {
 
   /** Reminder here that line batches do not really change materials, just the color buffer changes */
   public setBatchBuffers(ranges: BatchUpdateRange[]): void {
-    const data = this.colorBuffer.array as number[]
+    const data = this.colorBuffer.array as Float32Array
     /** Reset transparency */
     this.batchMaterial.transparent = this.batchTransparent
     this.batchMaterial.opacity = this.batchOpacity
@@ -207,7 +208,7 @@ export default class LineBatch implements Batch {
       )
       this.visibilityRanges[ranges[i].offset] = material.visible
     }
-    this.colorBuffer.updateRange = { offset: 0, count: data.length }
+    this.colorBuffer.clearUpdateRanges()
     this.colorBuffer.needsUpdate = true
     this.geometry.attributes['instanceColorStart'].needsUpdate = true
     this.geometry.attributes['instanceColorEnd'].needsUpdate = true
@@ -343,7 +344,7 @@ export default class LineBatch implements Batch {
   /** TODO: I wish we wouldn't clone the material here...  */
   public getMaterial(rv: NodeRenderView): Material {
     const start = rv.batchStart * this.colorBuffer.stride
-    const data = this.colorBuffer.array as number[]
+    const data = this.colorBuffer.array as Float32Array
     const material = this.batchMaterial.clone()
     material.color.setRGB(data[start], data[start + 1], data[start + 2])
     material.opacity = data[start + 3]
@@ -386,7 +387,7 @@ export default class LineBatch implements Batch {
   }
 
   private updateColorBuffer(start: number, end: number, color: Vector4) {
-    const data = this.colorBuffer.array as number[]
+    const data = this.colorBuffer.array as Float32Array
     for (let k = start; k < end; k += 4) {
       data[k] = color.x
       data[k + 1] = color.y
@@ -399,6 +400,5 @@ export default class LineBatch implements Batch {
     this.renderViews.length = 0
     this.geometry.dispose()
     this.batchMaterial.dispose()
-    this.colorBuffer.length = 0
   }
 }

@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Camera,
   CircleGeometry,
@@ -388,9 +389,11 @@ export class MeasurementPointGizmo extends Group {
       posAttr.array as Float32Array
     )
     posAttr.needsUpdate = true
-    posAttr.updateRange = { offset: 0, count: points.length * 3 }
+    posAttr.clearUpdateRanges()
+    posAttr.addUpdateRange(0, points.length * 3)
     posAttrLow.needsUpdate = true
-    posAttrLow.updateRange = { offset: 0, count: points.length * 3 }
+    posAttrLow.clearUpdateRanges()
+    posAttrLow.addUpdateRange(0, points.length * 3)
     this.line.visible = true
     this.line.geometry.instanceCount = points.length / 2
     this.line.geometry.attributes['instanceStart'].needsUpdate = true

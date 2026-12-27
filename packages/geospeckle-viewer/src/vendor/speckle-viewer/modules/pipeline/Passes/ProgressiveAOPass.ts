@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   AddEquation,
   CustomBlending,
@@ -111,7 +112,6 @@ export class ProgressiveAOPass extends ProgressiveGPass {
       }
     })
 
-    this.generationMaterial.extensions.derivatives = true
     this.generationMaterial.uniforms['size'].value.set(256, 256)
     this.generationMaterial.blending = NoBlending
     this.generationMaterial.uniformsNeedUpdate = true

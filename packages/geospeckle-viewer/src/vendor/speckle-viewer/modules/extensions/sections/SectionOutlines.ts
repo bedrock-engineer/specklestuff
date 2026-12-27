@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Box3,
   Color,
@@ -287,9 +288,11 @@ export class SectionOutlines extends Extension {
     )
     // posAttr.set(scratchBuffer, 0)
     posAttr.needsUpdate = true
-    posAttr.updateRange = { offset: 0, count: index * 3 }
+    posAttr.clearUpdateRanges()
+    posAttr.addUpdateRange(0, index * 3)
     posAttrLow.needsUpdate = true
-    posAttrLow.updateRange = { offset: 0, count: index * 3 }
+    posAttrLow.clearUpdateRanges()
+    posAttrLow.addUpdateRange(0, index * 3)
     clipOutline.visible = true
     clipOutline.geometry.instanceCount = index / 2
     clipOutline.geometry.attributes['instanceStart'].needsUpdate = true

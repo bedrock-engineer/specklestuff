@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Box3,
   Camera,
@@ -41,6 +42,7 @@ export class PerpendicularMeasurement extends Measurement {
 
   public constructor() {
     super()
+    // @ts-expect-error three.js types it as read-only
     this.type = 'PerpendicularMeasurement'
     /** Might be hard to believe but can be traced down to how our camera library works (or better yet how it doesn't) */
     this.startPoint.set(NaN, NaN, NaN)

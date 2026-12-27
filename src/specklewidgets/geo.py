@@ -191,9 +191,9 @@ def site_3d_tiles(tileset_url: str, bounds: Sequence[float]) -> dict[str, Any]:
     """A small tileset of only the finest tiles of ``tileset_url`` that overlap ``bounds``.
 
     The tree is walked only along tiles whose region overlaps the bounds, fetching just the
-    external tilesets on that path. 3d-tiles-renderer 0.3.46, the one for the viewer's
-    three.js, marks every child of a tile without content as used, in view or not, so on
-    PDOK's whole tree it would fetch the external tilesets of half the country.
+    external tilesets on that path. The viewer's 3d-tiles-renderer loads the siblings of
+    every tile it uses, in view or not, so on PDOK's whole tree it would fetch the external
+    tilesets of half the country.
 
     Where a tile refines by replacement (``REPLACE``, PDOK's), its children's content takes
     the place of its own, so only the finest content is kept; where it refines by addition

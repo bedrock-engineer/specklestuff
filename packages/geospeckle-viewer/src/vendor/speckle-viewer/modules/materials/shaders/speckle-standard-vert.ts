@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 export const speckleStandardVert = /* glsl */ `
 #define STANDARD
 #ifdef USE_RTE
@@ -35,7 +36,6 @@ varying vec3 vViewPosition;
 
 #include <common>
 #include <uv_pars_vertex>
-#include <uv2_pars_vertex>
 #include <displacementmap_pars_vertex>
 #include <color_pars_vertex>
 #include <fog_pars_vertex>
@@ -148,7 +148,6 @@ varying vec3 vViewPosition;
 void main() {
 
     #include <uv_vertex>
-    #include <uv2_vertex>
     #include <color_vertex>
     #include <morphcolor_vertex>
     #include <beginnormal_vertex>

@@ -1,6 +1,7 @@
 # @bedrock-engineer/geospeckle-viewer
 
-Speckle's web viewer ([`@speckle/viewer`](https://www.npmjs.com/package/@speckle/viewer)) fed
+Speckle's web viewer ([`@speckle/viewer`](https://www.npmjs.com/package/@speckle/viewer), on
+three.js r167 instead of its r140) fed
 with Speckle v3 objects instead of a Speckle server, on a ground map and among 3D Tiles such as
 PDOK's 3D BAG. It is the front end of the Python package
 [specklewidgets](https://github.com/bedrock-engineer/specklestuff), whose `SpeckleViewer` and
@@ -36,8 +37,12 @@ The viewer reports in `selected` (the clicked elements' data), `object_count`, `
 types (`GeoSpeckleViewerModel`, `GroundMap`, `Tileset`, `Marker`) mirror specklewidgets'
 traits.
 
-three.js, `@speckle/viewer`, `@speckle/objectloader2` and `3d-tiles-renderer` are dependencies,
-not bundled in, at the exact versions the viewer needs (three.js 0.140.2). The specklewidgets
-wheel bundles all of it into one file per widget instead.
+three.js, `@speckle/objectloader2` and `3d-tiles-renderer` are dependencies, not bundled in, at
+the exact versions the viewer needs (three.js 0.167.1). Speckle's viewer itself is in the
+package, as a changed copy of its source. It turns three.js's color management off
+(`ColorManagement.enabled = false`), for the whole page if the page shares its three.js. The
+specklewidgets wheel bundles all of it into one file per widget instead.
 
-Licensed under the Apache License 2.0.
+Licensed under the Apache License 2.0. Speckle's viewer is Copyright 2020-present AEC Systems,
+under the same license; [its README](https://github.com/bedrock-engineer/specklestuff/tree/main/packages/geospeckle-viewer/src/vendor/speckle-viewer)
+says what we changed.

@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Box3,
   Camera,
@@ -30,6 +31,7 @@ export class PointToPointMeasurement extends Measurement {
 
   public constructor() {
     super()
+    // @ts-expect-error three.js types it as read-only
     this.type = 'PointToPointMeasurement'
     this.startGizmo = new MeasurementPointGizmo()
     this.endGizmo = new MeasurementPointGizmo({ dashedLine: true, lineOpacity: 0.25 })

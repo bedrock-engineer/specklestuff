@@ -35,12 +35,12 @@ Strijp-S.
 
 - `ContextTiles` updates the tiles for the camera every frame and hides the features of each
   tile as it arrives (`hideFeaturesWithin`: more than half of a feature's vertices in a
-  polygon; three.js 0.140 returns quantized positions as stored, so they are scaled first).
+  polygon).
   `surroundings` reports the map's plane, the tile contents loaded, the features hidden in them
   and the heights those span in the world, 250 ms after the last change.
 - PDOK's 3D BAG is a tree of external tilesets; `site_3d_tiles` walks it along the tiles that
-  overlap the area (3d-tiles-renderer 0.3.46 would fetch every child of a tile without content,
-  half the country's tilesets) and gives a one-level tileset of the finest tiles there (and of
+  overlap the area (3d-tiles-renderer loads the siblings of every tile it uses, `loadSiblings`,
+  so it would fetch half the country's tilesets) and gives a one-level tileset of the finest tiles there (and of
   the content of the tiles that refine by `ADD` on the way).
 - `bag_panden_under` keeps a pand with more than half of its area under the footprint;
   `pdok_3d_buildings` grows the `hide_within` polygons by `hide_margin` (0.5 m) so that a

@@ -5,11 +5,16 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
+    // For Speckle's viewer (src/vendor/speckle-viewer in geospeckle-viewer): its base constructors
+    // set fields that subclasses declare, which standard class fields would reset to undefined
+    // after super(), and some of its modules are JavaScript
+    "useDefineForClassFields": false,
+    "strictPropertyInitialization": false,
+    "allowJs": true,
     "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["packages/*/src", "site"],
-  "exclude": ["packages/geospeckle-viewer/src/vendor/speckle-viewer"]
+  "include": ["packages/*/src", "site"]
 }

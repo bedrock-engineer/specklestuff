@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 export const speckleViewportFrag = /* glsl */ `
 uniform vec3 diffuse;
 uniform float opacity;
@@ -8,7 +9,6 @@ uniform float opacity;
 #include <dithering_pars_fragment>
 #include <color_pars_fragment>
 #include <uv_pars_fragment>
-#include <uv2_pars_fragment>
 #include <map_pars_fragment>
 #include <alphamap_pars_fragment>
 #include <alphatest_pars_fragment>
@@ -51,7 +51,7 @@ void main() {
 	reflectedLight.indirectDiffuse *= diffuseColor.rgb;
 	vec3 outgoingLight = reflectedLight.indirectDiffuse;
 	#include <envmap_fragment>
-	// #include <output_fragment> COMMENTED CHUNK
+	// #include <opaque_fragment> COMMENTED CHUNK
 	#ifdef OPAQUE
 		diffuseColor.a = 1.0;
 	#endif
@@ -76,7 +76,7 @@ void main() {
 
 	gl_FragColor = vec4( color.rgb, diffuseColor.a);
 	#include <tonemapping_fragment>
-	#include <encodings_fragment>
+	#include <colorspace_fragment>
 	#include <fog_fragment>
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>

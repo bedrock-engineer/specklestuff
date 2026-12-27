@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   ACESFilmicToneMapping,
   Box3,
@@ -15,7 +16,7 @@ import {
   Scene,
   Sphere,
   Spherical,
-  sRGBEncoding,
+  SRGBColorSpace,
   Texture,
   Vector3,
   VSMShadowMap,
@@ -413,14 +414,13 @@ export default class SpeckleRenderer {
     })
     this._renderer.setClearColor(0xffffff, 0)
     this._renderer.setPixelRatio(window.devicePixelRatio)
-    this._renderer.outputEncoding = sRGBEncoding
+    this._renderer.outputColorSpace = SRGBColorSpace
     this._renderer.toneMapping = ACESFilmicToneMapping
     this._renderer.toneMappingExposure = 0.5
     this._renderer.shadowMap.enabled = true
     this._renderer.shadowMap.type = VSMShadowMap
     this._renderer.shadowMap.autoUpdate = false
     this._renderer.shadowMap.needsUpdate = true
-    this._renderer.physicallyCorrectLights = true
 
     /** No autoclear. We're clearing ourselves */
     this._renderer.autoClear = false

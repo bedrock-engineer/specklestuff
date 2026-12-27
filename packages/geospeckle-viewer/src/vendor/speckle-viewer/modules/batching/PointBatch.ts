@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Material,
   Box3,
@@ -144,10 +145,8 @@ export class PointBatch extends PrimitiveBatch {
   ): { minIndex: number; maxIndex: number } {
     const data = this.gradientIndexBuffer
     ;(data.array as Float32Array).fill(value, start, end)
-    this.gradientIndexBuffer.updateRange = {
-      offset: start,
-      count: end - start
-    }
+    this.gradientIndexBuffer.clearUpdateRanges()
+    this.gradientIndexBuffer.addUpdateRange(start, end - start)
     this.gradientIndexBuffer.needsUpdate = true
     this.primitive.geometry.attributes['gradientIndex'].needsUpdate = true
     return {

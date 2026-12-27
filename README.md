@@ -5,7 +5,7 @@ server.
 
 `SpeckleViewer` is an [anywidget](https://anywidget.dev) that runs
 [`@speckle/viewer`](https://www.npmjs.com/package/@speckle/viewer), the viewer behind the Speckle
-web app, in marimo or Jupyter. It takes the v3 objects of one or more Speckle models from Python,
+web app (our copy of it, on a newer three.js), in marimo or Jupyter. It takes the v3 objects of one or more Speckle models from Python,
 as [bimpolars](https://github.com/bedrock-engineer/bimpolars) reads them from a local copy, or a
 bimpolars `BimDataFrame` read from an IFC file or a Speckle version, and draws them side by side:
 no Speckle server, no token, no upload.
@@ -141,10 +141,10 @@ uv add "specklewidgets @ git+https://github.com/bedrock-engineer/specklestuff"
 ```
 
 The package depends on anywidget, traitlets and specklepy, and has no extras. The built
-widgets are in the wheel, with `@speckle/viewer` and three.js bundled in (2.7 MB, 0.8 MB of the
+widgets are in the wheel, with Speckle's viewer and three.js bundled in (2.8 MB, 0.8 MB of the
 wheel), so the notebook needs no network access; their licenses are in
 `specklewidgets/static/speckle-viewer.LICENSES.txt`. GeoSpeckleViewer's bundle adds
-3d-tiles-renderer (2.9 MB, 0.8 MB of the wheel; licenses in `geospeckle-viewer.LICENSES.txt`).
+3d-tiles-renderer (3.1 MB, 0.9 MB of the wheel; licenses in `geospeckle-viewer.LICENSES.txt`).
 A BimDataFrame and `specklewidgets.geo` need bimpolars, and pyproj with it, which any
 BimDataFrame comes with; the viewers themselves import neither bimpolars nor specklepy. The
 ground map's tiles come from tile.openstreetmap.org and the 3D BAG from api.pdok.nl, so the
@@ -198,8 +198,7 @@ to v3 objects.
     world), `attribution` (a credit line) and `hide_within` (polygons as rings of `[x, y]`).
     A feature of the tiles (an `EXT_mesh_features` id: a building of the 3D BAG) with more
     than half of its vertices inside one of the `hide_within` polygons is left out. Tiles in
-    glTF need `EXT_meshopt_compression` at most; the viewer runs 3d-tiles-renderer 0.3.46,
-    the last for its three.js.
+    glTF need `EXT_meshopt_compression` at most; the viewer runs 3d-tiles-renderer 0.5.5.
   - `surroundings`, set by the viewer: a dict with `ground_map` (`[xmin, ymin, xmax, ymax]`
     of the map's plane in metres, `[]` until it is drawn), `tiles` (the tile contents
     loaded), `hidden_features` (the features of those tiles that `hide_within` leaves out)
@@ -228,8 +227,7 @@ to v3 objects.
     the model's coordinates.
   - `site_3d_tiles(tileset_url, bounds)`: a one-level tileset of the finest tiles of a 3D Tiles
     tileset (with region bounding volumes) that overlap `bounds`, fetching only the external
-    tilesets on the way: 3d-tiles-renderer 0.3.46 would fetch every child of a tile without
-    content.
+    tilesets on the way: 3d-tiles-renderer would fetch the siblings of every tile it uses.
 - `specklewidgets.bim`:
   - `bim_objects(bdf, *, color=None, name=None)`: a BimDataFrame as the v3 objects of one
     Speckle model, root first, serialized with specklepy. One DataObject per row with a mesh

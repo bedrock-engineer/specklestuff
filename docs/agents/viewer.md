@@ -1,4 +1,4 @@
-# SpeckleViewer and @speckle/viewer
+# SpeckleViewer and Speckle's viewer
 
 `SpeckleViewer` (`src/specklewidgets/speckle_viewer.py`: the traits and the constructor facade;
 `Marker`) draws models that `models_gz` (`models.py`) packs, adjusting what trips the viewer.
@@ -14,7 +14,7 @@ The words model, element, definition, member and placement are defined in
 - The viewer works in metres: `scene_bbox` and `markers` are in metres whatever the models'
   units.
 
-## Viewer facts (2.31.14)
+## Viewer facts (2.31.14, and our copy of it)
 
 - `SpeckleOfflineLoader` ignores the objects it is given; `MemoryLoader` (a `SpeckleLoader`
   over `ObjectLoader2Factory.createFromObjects`) loads each model into its own subtree,

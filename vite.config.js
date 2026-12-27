@@ -12,29 +12,40 @@ export const OUT_DIR = "src/specklewidgets/static";
 
 // Packages that ship no license file get a pointer instead of the text. The Apache-2.0 text,
 // for the @speckle packages, is the package's own LICENSE. The entries' own package is ours,
-// not third-party.
+// not third-party, but for the copy of Speckle's viewer in it, which gets its own notice.
+const SPECKLE_VIEWER = `Name: @speckle/viewer
+Version: 2.31.14, changed by Bedrock.engineer to run on three.js r167
+License: Apache-2.0
+Description: A 3d viewer for Speckle, based on threejs.
+Repository: https://github.com/specklesystems/speckle-server.git
+Changes: https://github.com/bedrock-engineer/specklestuff/tree/main/${SRC}/vendor/speckle-viewer
+License Copyright: Copyright 2020-present AEC Systems`;
+
 function licenseReport(dependencies) {
   const header =
     "Third-party software bundled into this widget, with the license each package ships.\n" +
     "The Apache License 2.0 is in this package's LICENSE file.\n\n";
   return (
     header +
-    dependencies
-      .filter((dependency) => dependency.name !== "@bedrock-engineer/geospeckle-viewer")
-      .map((dependency) =>
-        dependency.licenseText
-          ? dependency.text()
-          : `${dependency.text()}\nLicense Text: none in the npm package; ${dependency.license}, ` +
-            `see ${dependency.repository?.url ?? dependency.homepage}`,
-      )
-      .join("\n\n---\n\n")
+    [
+      SPECKLE_VIEWER,
+      ...dependencies
+        .filter((dependency) => dependency.name !== "@bedrock-engineer/geospeckle-viewer")
+        .map((dependency) =>
+          dependency.licenseText
+            ? dependency.text()
+            : `${dependency.text()}\nLicense Text: none in the npm package; ${dependency.license}, ` +
+              `see ${dependency.repository?.url ?? dependency.homepage}`,
+        ),
+    ].join("\n\n---\n\n")
   );
 }
 
 /**
- * The build of one widget entry. @speckle/viewer, @speckle/objectloader2 and three.js are
- * bundled in, so the widget loads from the wheel alone, and npm's single copy of three.js is
- * the one the viewer, its three-mesh-bvh and troika dependencies, and our markers all use.
+ * The build of one widget entry. Speckle's viewer (src/vendor), @speckle/objectloader2 and
+ * three.js are bundled in, so the widget loads from the wheel alone, and npm's single copy of
+ * three.js is the one the viewer, its three-mesh-bvh and troika dependencies, 3d-tiles-renderer
+ * and our markers all use.
  * Each bundle's third-party licenses go next to it as <name>.LICENSES.txt.
  */
 export function widgetConfig(entry, { watch = false } = {}) {
@@ -66,8 +77,5 @@ export function widgetConfig(entry, { watch = false } = {}) {
 export default defineConfig({
   ...widgetConfig(process.env.ENTRY ?? ENTRIES[0]),
   // e2e/ holds node:test files that run against a browser, through pnpm run e2e
-  test: {
-    include: ["packages/*/src/**/*.test.ts", "site/**/*.test.ts"],
-    exclude: ["packages/geospeckle-viewer/src/vendor/**"],
-  },
+  test: { include: ["packages/*/src/**/*.test.ts", "site/**/*.test.ts"] },
 });

@@ -2,7 +2,7 @@
 
 A model is a Speckle version's v3 objects, its root first, as
 ``bimpolars.speckle.version_objects`` gives them or as JSON array text. Three things in such
-models trip the viewer (``@speckle/viewer`` 2.31.14), and ``models_gz`` adjusts them:
+models trip Speckle's viewer (2.31.14), and ``models_gz`` adjusts them:
 
 - Several models load side by side in one viewer, but the ids of their instance definitions
   are only unique within a model: the v3 objects built from a Revit bundle number them

@@ -1,8 +1,18 @@
 Third-party software bundled into this widget, with the license each package ships.
 The Apache License 2.0 is in this package's LICENSE file.
 
+Name: @speckle/viewer
+Version: 2.31.14, changed by Bedrock.engineer to run on three.js r167
+License: Apache-2.0
+Description: A 3d viewer for Speckle, based on threejs.
+Repository: https://github.com/specklesystems/speckle-server.git
+Changes: https://github.com/bedrock-engineer/specklestuff/tree/main/packages/geospeckle-viewer/src/vendor/speckle-viewer
+License Copyright: Copyright 2020-present AEC Systems
+
+---
+
 Name: three
-Version: 0.140.2
+Version: 0.167.1
 License: MIT
 Private: false
 Description: JavaScript 3D library
@@ -14,7 +24,7 @@ License Text:
 
 The MIT License
 
-Copyright © 2010-2022 three.js authors
+Copyright © 2010-2024 three.js authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -216,7 +226,7 @@ THE SOFTWARE.
 ---
 
 Name: troika-three-utils
-Version: 0.52.5
+Version: 0.52.4
 License: MIT
 Private: false
 Description: Various utilities related to Three.js
@@ -785,20 +795,8 @@ License Text: none in the npm package; Apache-2.0, see https://github.com/speckl
 
 ---
 
-Name: @speckle/viewer
-Version: 2.31.14
-License: Apache-2.0
-Private: false
-Description: A 3d viewer for Speckle, based on threejs.
-Repository: https://github.com/specklesystems/speckle-server.git
-Homepage: https://speckle.systems
-Author: AEC Systems
-License Text: none in the npm package; Apache-2.0, see https://github.com/specklesystems/speckle-server.git
-
----
-
 Name: 3d-tiles-renderer
-Version: 0.3.46
+Version: 0.5.5
 License: Apache-2.0
 Private: false
 Description: https://github.com/AnalyticalGraphicsInc/3d-tiles/tree/master/specification

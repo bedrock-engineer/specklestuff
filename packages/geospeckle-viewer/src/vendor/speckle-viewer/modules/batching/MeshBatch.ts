@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Material,
   BufferAttribute,
@@ -98,8 +99,8 @@ export class MeshBatch extends PrimitiveBatch {
     if (!this.primitive.geometry.index) {
       throw new Error(`Invalid geometry on batch ${this.id}`)
     }
-    const index = this.primitive.geometry.index.array as number[]
-    const data = this.gradientIndexBuffer.array as number[]
+    const index = this.primitive.geometry.index.array
+    const data = this.gradientIndexBuffer.array
     let minVertexIndex = Infinity
     let maxVertexIndex = 0
     for (let k = start; k < end; k++) {
@@ -108,10 +109,11 @@ export class MeshBatch extends PrimitiveBatch {
       maxVertexIndex = Math.max(maxVertexIndex, vIndex)
       data[vIndex] = value
     }
-    this.gradientIndexBuffer.updateRange = {
-      offset: minVertexIndex,
-      count: maxVertexIndex - minVertexIndex + 1
-    }
+    this.gradientIndexBuffer.clearUpdateRanges()
+    this.gradientIndexBuffer.addUpdateRange(
+      minVertexIndex,
+      maxVertexIndex - minVertexIndex + 1
+    )
     this.gradientIndexBuffer.needsUpdate = true
     this.primitive.geometry.attributes['gradientIndex'].needsUpdate = true
     return {
@@ -309,7 +311,7 @@ export class MeshBatch extends PrimitiveBatch {
       batchObjects.push(batchObject)
 
       indices.set(
-        batchObject.accelerationStructure.bvh.geometry.index?.array as number[],
+        batchObject.accelerationStructure.bvh.geometry.index?.array as Uint16Array | Uint32Array,
         arrayOffset
       )
 

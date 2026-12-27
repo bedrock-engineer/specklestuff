@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { denormalizeScale, hideFeaturesWithin, insidePolygon, spanHeights } from "./hide-features";
+import { hideFeaturesWithin, insidePolygon, spanHeights } from "./hide-features";
 import type { Rings } from "./types";
 
 const SQUARE: Rings = [
@@ -31,15 +31,6 @@ describe("insidePolygon", () => {
   it("is false in a hole", () => {
     expect(insidePolygon(5, 5, SQUARE_WITH_HOLE)).toBe(false);
     expect(insidePolygon(2, 2, SQUARE_WITH_HOLE)).toBe(true);
-  });
-});
-
-describe("denormalizeScale", () => {
-  it("scales normalized integers to -1..1 or 0..1", () => {
-    expect(denormalizeScale(new THREE.BufferAttribute(new Int16Array(3), 3, true))).toBe(1 / 32767);
-    expect(denormalizeScale(new THREE.BufferAttribute(new Uint8Array(3), 3, true))).toBe(1 / 255);
-    expect(denormalizeScale(new THREE.BufferAttribute(new Int16Array(3), 3, false))).toBe(1);
-    expect(denormalizeScale(new THREE.BufferAttribute(new Float32Array(3), 3))).toBe(1);
   });
 });
 

@@ -1,4 +1,4 @@
-import { ObjectLayers } from "@speckle/viewer";
+import { ObjectLayers } from "../vendor/speckle-viewer";
 import * as THREE from "three";
 import type { Marker } from "./types";
 

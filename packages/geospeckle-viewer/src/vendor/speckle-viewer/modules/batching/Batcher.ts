@@ -1,4 +1,5 @@
-import { Box3, MathUtils, Matrix4, WebGLCapabilities } from 'three'
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
+import { Box3, MathUtils, Matrix4 } from 'three'
 import LineBatch from './LineBatch.js'
 import Materials, {
   FilterMaterialType,
@@ -36,7 +37,7 @@ type BatchTypeMap = {
 }
 
 export default class Batcher {
-  private caps: WebGLCapabilities
+  private caps: WebGLRenderer['capabilities']
   private maxBatchObjects = 0
   private maxBatchVertices = 500000
   private minInstancedBatchVertices = 10000
@@ -44,7 +45,7 @@ export default class Batcher {
   public materials: Materials
   public batches: { [id: string]: Batch } = {}
 
-  public constructor(caps: WebGLCapabilities) {
+  public constructor(caps: WebGLRenderer['capabilities']) {
     this.caps = caps
     this.maxBatchObjects = Math.floor(
       (this.caps.maxVertexUniforms - Materials.UNIFORM_VECTORS_USED) / 4
@@ -402,9 +403,8 @@ export default class Batcher {
           batchID,
           renderTree.id,
           renderViews,
-          this.caps.floatVertexTextures
-            ? TransformStorage.VERTEX_TEXTURE
-            : TransformStorage.UNIFORM_ARRAY
+          /** WebGL 2, the only WebGL three.js still runs on, always has float textures */
+          TransformStorage.VERTEX_TEXTURE
         )
         break
       case GeometryType.LINE:

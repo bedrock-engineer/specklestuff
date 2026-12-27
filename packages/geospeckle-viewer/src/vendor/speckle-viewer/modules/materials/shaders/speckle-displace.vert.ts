@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 export const speckleDisplaceVert = /* glsl */ `
 #include <common>
 #ifdef USE_RTE
@@ -26,7 +27,6 @@ uniform float displacement;
 #endif
 
 #include <uv_pars_vertex>
-#include <uv2_pars_vertex>
 #include <envmap_pars_vertex>
 #include <color_pars_vertex>
 #include <fog_pars_vertex>
@@ -135,7 +135,6 @@ uniform float displacement;
 
 void main() {
 	#include <uv_vertex>
-	#include <uv2_vertex>
 	#include <color_vertex>
 	#include <morphcolor_vertex>
 	#if defined ( USE_ENVMAP ) || defined ( USE_SKINNING )

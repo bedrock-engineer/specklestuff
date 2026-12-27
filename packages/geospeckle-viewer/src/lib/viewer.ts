@@ -5,7 +5,7 @@ import {
   SelectionExtension,
   Viewer,
   ViewerEvent,
-} from "@speckle/viewer";
+} from "../vendor/speckle-viewer";
 import type * as THREE from "three";
 import { gunzipJson } from "./gunzip";
 import { disposeMarker, markerObject } from "./markers";

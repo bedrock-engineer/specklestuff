@@ -1,4 +1,4 @@
-import { Extension, ObjectLayers } from "@speckle/viewer";
+import { Extension, ObjectLayers } from "../vendor/speckle-viewer";
 import { TilesRenderer } from "3d-tiles-renderer";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";

@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 export const speckleGhostVert = /* glsl */ `
 #include <common>
 #ifdef USE_RTE
@@ -24,7 +25,6 @@ export const speckleGhostVert = /* glsl */ `
 #endif
 
 #include <uv_pars_vertex>
-#include <uv2_pars_vertex>
 #include <envmap_pars_vertex>
 #include <color_pars_vertex>
 #include <fog_pars_vertex>
@@ -132,7 +132,6 @@ export const speckleGhostVert = /* glsl */ `
 
 void main() {
 	#include <uv_vertex>
-	#include <uv2_vertex>
 	#include <color_vertex>
 	#include <morphcolor_vertex>
 	#if defined ( USE_ENVMAP ) || defined ( USE_SKINNING )

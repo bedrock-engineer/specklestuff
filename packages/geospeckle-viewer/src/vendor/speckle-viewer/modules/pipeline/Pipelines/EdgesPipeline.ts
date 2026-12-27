@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import SpeckleRenderer from '../../SpeckleRenderer.js'
 import { EdgesPass } from '../Passes/EdgesPass.js'
 import { ClearFlags, ObjectVisibility } from '../Passes/GPass.js'
@@ -5,7 +6,7 @@ import { TAAPass } from '../Passes/TAAPass.js'
 import { ObjectLayers } from '../../../IViewer.js'
 import { ProgressivePipeline } from './ProgressivePipeline.js'
 import { DepthNormalIdPass } from '../Passes/DepthNormalIdPass.js'
-import { Texture, WebGLMultipleRenderTargets } from 'three'
+import { Texture, WebGLRenderTarget } from 'three'
 import { DepthPass } from '../Passes/DepthPass.js'
 import { NormalsPass } from '../Passes/NormalsPass.js'
 import { BasePipelineOptions } from './Pipeline.js'
@@ -45,7 +46,7 @@ export class EdgesPipeline extends ProgressivePipeline {
 
     const isMRTCapable =
       speckleRenderer.renderer.capabilities.isWebGL2 ||
-      speckleRenderer.renderer.context.getExtension('WEBGL_draw_buffers') !== null
+      speckleRenderer.renderer.getContext().getExtension('WEBGL_draw_buffers') !== null
 
     if (isMRTCapable) this.MRTPipeline(options)
     else this.SRTPipeline(options)
@@ -114,7 +115,7 @@ export class EdgesPipeline extends ProgressivePipeline {
     )
 
     depthNormalIdPassTransparent.outputTarget =
-      depthNormalIdPass.outputTarget as unknown as WebGLMultipleRenderTargets
+      depthNormalIdPass.outputTarget as WebGLRenderTarget
 
     const depthPassNormalIdDynamic = new DepthNormalIdPass()
     depthPassNormalIdDynamic.setLayers([ObjectLayers.STREAM_CONTENT_MESH])
@@ -129,7 +130,7 @@ export class EdgesPipeline extends ProgressivePipeline {
       this.depthNormalIdPassVisibility
     )
     depthPassNormalIdDynamicTransparent.outputTarget =
-      depthPassNormalIdDynamic.outputTarget as unknown as WebGLMultipleRenderTargets
+      depthPassNormalIdDynamic.outputTarget as WebGLRenderTarget
 
     const edgesPass = new EdgesPass()
     edgesPass.setTexture('tDepth', depthNormalIdPass.depthTexture)

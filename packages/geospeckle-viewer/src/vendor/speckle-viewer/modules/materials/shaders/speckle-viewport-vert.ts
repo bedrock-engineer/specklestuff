@@ -1,3 +1,4 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 export const speckleViewportVert = /* glsl */ `
 #define USE_ENVMAP
 #include <common>
@@ -27,7 +28,6 @@ varying vec3 vNormal;
 varying vec3 vViewPosition;
 
 #include <uv_pars_vertex>
-#include <uv2_pars_vertex>
 #include <envmap_pars_vertex>
 #include <color_pars_vertex>
 #include <fog_pars_vertex>
@@ -145,7 +145,6 @@ varying float dotValue;
 
 void main() {
 	#include <uv_vertex>
-	#include <uv2_vertex>
 	#include <color_vertex>
 	#include <morphcolor_vertex>
 	#if defined ( USE_ENVMAP ) || defined ( USE_SKINNING )

@@ -1,5 +1,5 @@
 import { ObjectLoader2Factory, type ObjectLoader2 } from "@speckle/objectloader2";
-import { SpeckleLoader, type WorldTree } from "@speckle/viewer";
+import { SpeckleLoader, type WorldTree } from "../vendor/speckle-viewer";
 import type { SpeckleObject } from "./types";
 
 /** objectloader2's own object type, which its index does not export */

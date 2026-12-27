@@ -42,30 +42,6 @@ function inside(x: number, y: number, areas: Area[]): boolean {
   );
 }
 
-/**
- * The factor that takes an attribute's stored values to its values: three.js 0.140 returns
- * quantized (normalized integer) attributes as stored.
- */
-export function denormalizeScale(attribute: THREE.BufferAttribute): number {
-  if (!attribute.normalized) {
-    return 1;
-  }
-  const array = attribute.array;
-  if (array instanceof Int8Array) {
-    return 1 / 127;
-  }
-  if (array instanceof Uint8Array) {
-    return 1 / 255;
-  }
-  if (array instanceof Int16Array) {
-    return 1 / 32767;
-  }
-  if (array instanceof Uint16Array) {
-    return 1 / 65535;
-  }
-  return 1;
-}
-
 /** The features hideFeaturesWithin dropped, and the heights their vertices span */
 export interface HiddenFeatures {
   ids: Set<number>;
@@ -91,7 +67,6 @@ export function hideFeaturesWithin(
   }
   const areas = polygons.map(area);
   const position = geometry.getAttribute("position") as THREE.BufferAttribute;
-  const scale = denormalizeScale(position);
   const vertex = new THREE.Vector3();
   // Feature id: [vertices inside, vertices, zmin, zmax]
   const counts = new Map<number, [number, number, number, number]>();
@@ -102,7 +77,7 @@ export function hideFeaturesWithin(
       count = [0, 0, Infinity, -Infinity];
       counts.set(id, count);
     }
-    vertex.fromBufferAttribute(position, i).multiplyScalar(scale).applyMatrix4(matrix);
+    vertex.fromBufferAttribute(position, i).applyMatrix4(matrix);
     if (inside(vertex.x, vertex.y, areas)) {
       count[0]++;
     }

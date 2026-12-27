@@ -1,12 +1,12 @@
+/* Changed by Bedrock.engineer to run on three.js r167, see README.md in speckle-viewer/ */
 import {
   Matrix4,
   OrthographicCamera,
   PerspectiveCamera,
   Plane,
   Vector2,
-  WebGLMultipleRenderTargets,
   WebGLRenderTarget,
-  WebGLRenderTargetOptions
+  type RenderTargetOptions
 } from 'three'
 import { GPass, ObjectVisibility } from '../Passes/GPass.js'
 import SpeckleRenderer from '../../SpeckleRenderer.js'
@@ -221,7 +221,7 @@ export abstract class Pipeline {
   }
 
   public static createRenderTarget(
-    options?: WebGLRenderTargetOptions,
+    options?: RenderTargetOptions,
     width?: number,
     height?: number
   ): WebGLRenderTarget {
@@ -238,22 +238,20 @@ export abstract class Pipeline {
 
   public static createMultipleRenderTarget(
     count: number,
-    options?: WebGLRenderTargetOptions,
+    options?: RenderTargetOptions,
     width?: number,
     height?: number
-  ): WebGLMultipleRenderTargets {
-    const renderTarget = new WebGLMultipleRenderTargets(
-      width || 1,
-      height || 1,
-      count,
-      options
-    )
+  ): WebGLRenderTarget {
+    const renderTarget = new WebGLRenderTarget(width || 1, height || 1, {
+      ...options,
+      count
+    })
     /** On Chromium, on MacOS the 16 bit depth render buffer appears broken.
      *  We're not really using a stencil buffer at all, we're just forcing
      *  three.js to use a 24 bit depth render buffer
      */
-    ;(renderTarget as unknown as WebGLRenderTarget).depthBuffer = true
-    ;(renderTarget as unknown as WebGLRenderTarget).stencilBuffer = true
+    renderTarget.depthBuffer = true
+    renderTarget.stencilBuffer = true
 
     return renderTarget
   }
