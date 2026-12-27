@@ -60,19 +60,19 @@ buildings the model takes the place of. `specklewidgets.geo` builds them for a B
 that bimpolars has placed on earth:
 
 ```python
-import bimpolars as bpl
+import bimpolars as bim
 import pyproj
 from specklewidgets import GeoSpeckleViewer
 from specklewidgets.geo import bag_panden_under, osm_ground_map, pdok_3d_buildings
 
 # PDOK's 3D Tiles are at ellipsoidal heights, which take the NSGI grids: PROJ fetches them
 pyproj.network.set_network_enabled(True)
-bdf = bpl.read_ifc(bpl.data.fetch("sixty5_O-S1-CON-structural-engineering.ifc"))
-crs = bpl.georeferenced_bim_crs(
+bdf = bim.read_ifc(bim.data.fetch("sixty5_O-S1-CON-structural-engineering.ifc"))
+crs = bim.georeferenced_bim_crs(
     "EPSG:7415", 160_071.5, 384_156.5, 18.625, -50.36, unit=bdf, name="Sixty5"
 )
-site = bpl.set_crs(bdf, crs)  # Sixty5 at Strijp-S, Eindhoven
-panden = bag_panden_under(bpl.simple_features(site))  # the BAG panden under the model
+site = bim.set_crs(bdf, crs)  # Sixty5 at Strijp-S, Eindhoven
+panden = bag_panden_under(bim.simple_features(site))  # the BAG panden under the model
 ground_map = osm_ground_map(site)  # 150 m of map around the model
 tilesets = [pdok_3d_buildings(site, ground_map["bounds"], hide_within=panden.values())]
 viewer = mo.ui.anywidget(GeoSpeckleViewer(site, ground_map=ground_map, tilesets=tilesets))
