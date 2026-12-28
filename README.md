@@ -6,9 +6,8 @@
 > Python notebooks.
 >
 > Signing in to Speckle and sending or receiving models (`specklewidgets.server`) has no
-> successor. The code stays here, last tested with bimpolars at commit
-> [`8d58a51`](https://github.com/bedrock-engineer/bimpolars/commit/8d58a51d434580ee6eeb3a2dd701cdc071b52495).
-> It can't read the DataFrames of newer versions, 0.1.0 on PyPI included.
+> successor, but can easily be built with `marimo.ui` elements, `wigglystuff.EnvConfig` and
+> [anywidget](https://anywidget.dev).
 
 Speckle's web viewer in a notebook, fed with Speckle objects or BimDataFrames instead of a
 server.
