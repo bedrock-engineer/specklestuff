@@ -1,5 +1,14 @@
 # specklewidgets
 
+> [!IMPORTANT]
+> This repository is archived and no longer maintained. For the viewer, use
+> [kijkdoos](https://github.com/bedrock-engineer/kijkdoos), our own 3D viewer for web pages and
+> Python notebooks.
+>
+> Signing in to Speckle and sending or receiving models (`specklewidgets.server`) has no
+> successor, but can easily be built with `marimo.ui` elements, `wigglystuff.EnvConfig` and
+> [anywidget](https://anywidget.dev).
+
 Speckle's web viewer in a notebook, fed with Speckle objects or BimDataFrames instead of a
 server.
 
