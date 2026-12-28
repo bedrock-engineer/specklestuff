@@ -1,5 +1,15 @@
 # specklewidgets
 
+> [!IMPORTANT]
+> This repository is archived and no longer maintained. For the viewer, use
+> [kijkdoos](https://github.com/bedrock-engineer/kijkdoos), our own 3D viewer for web pages and
+> Python notebooks.
+>
+> Signing in to Speckle and sending or receiving models (`specklewidgets.server`) has no
+> successor. The code stays here, last tested with bimpolars at commit
+> [`8d58a51`](https://github.com/bedrock-engineer/bimpolars/commit/8d58a51d434580ee6eeb3a2dd701cdc071b52495).
+> It can't read the DataFrames of newer versions, 0.1.0 on PyPI included.
+
 Speckle's web viewer in a notebook, fed with Speckle objects or BimDataFrames instead of a
 server.
 
